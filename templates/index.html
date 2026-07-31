@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>🌿 Primary Color Detection In An  Agriculture Image</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+       body {
+    font-family: 'Poppins', sans-serif;
+    background: 
+       
+        url('{{ url_for("static", filename="images/download8.jpg") }}') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+}
+
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background:none;
+            border-radius: 20px;
+            
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d6a4f;
+            margin-bottom: 30px;
+        }
+
+        form {
+            text-align: center;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            border: 2px dashed #4caf50;
+            border-radius: 10px;
+            width: 80%;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease-in-out;
+        }
+
+        input[type="file"]:hover {
+            background-color:none;
+        }
+
+        button {
+            padding: 12px 30px;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease-in-out;
+        }
+
+        button:hover {
+            background: #1b4332;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f1fdf2;
+            border-left: 8px solid #2d6a4f;
+            border-radius: 10px;
+        }
+
+        .result h3 {
+            margin-top: 0;
+            color: #1b4332;
+        }
+
+        .result ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .result li {
+            padding: 5px 0;
+            font-weight: 500;
+        }
+
+        .result strong {
+            color: #e63946;
+            font-size: 18px;
+        }
+
+        img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .error {
+            color: #d90429;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            input[type="file"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌿 Plant Health Detection System</h1>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <br><br>
+            <button type="submit">🚀 Upload & Analyze</button>
+        </form>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        {% if image_path %}
+            <div class="result">
+                <h3>📷 Uploaded Image:</h3>
+                <img src="{{ image_path }}" alt="Uploaded Image">
+            </div>
+        {% endif %}
+
+        {% if color_detected %}
+            <div class="result">
+                <h3>🎨 Detected Colors:</h3>
+                <ul>
+                    {% for color, detected in color_detected.items() %}
+                        <li>{{ color.title() }}: <span style="color: {{ 'green' if detected else 'gray' }}">{{ "Yes" if detected else "No" }}</span></li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        {% if classification %}
+            <div class="result">
+                <h3>🔍 Classification Result:</h3>
+                <strong>{{ classification }}</strong>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

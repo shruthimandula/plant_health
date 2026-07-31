@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primary Color Detection In An Agriculture Image</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('{{ url_for("static", filename="images/download8.jpg") }}') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: bold;
+            color: black;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 8px 16px;
+            background-color: #0056b3;
+            border-radius: 5px;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            background-color: #003f7f;
+        }
+
+        .hero {
+            text-align: center;
+            margin-top: 100px;
+            
+            padding: 40px;
+            width: 80%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 12px;
+            
+            color:white;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Primary Color Detection In An Agriculture Image</h1>
+        <div class="nav-links">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>About the Project</h1>
+        <p>
+            This project aims to identify the dominant colors present in agricultural images to evaluate plant health status effectively. Using image processing techniques, it categorizes colors into groups like green (healthy), yellow (nutrient deficiency), brown (dryness or disease), and red (possible pest infection). This information is vital for early diagnosis of crop issues and assists farmers and agricultural experts in making timely, informed decisions to enhance crop yield and reduce losses.
+        </p>
+    </section>
+</body>
+</html>

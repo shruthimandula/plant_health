@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primary Color Detection In An  Agriculture Image</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('{{ url_for("static", filename="images/download8.jpg") }}') no-repeat center center fixed;
+            background-size: cover;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color:none;
+            padding: 20px 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 22px;
+            font-weight: bold;
+            color:black;
+            max-width: 70%;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 8px 16px;
+            background-color: #0056b3;
+            border-radius: 5px;
+            transition: background 0.3s ease-in-out;
+        }
+
+        .nav-links a:hover {
+            background-color: #003f7f;
+        }
+
+        .main-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 80px 60px;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .left-content {
+            flex: 1;
+            max-width: 50%;
+            
+            padding: 30px;
+            border-radius: 12px;
+            color: #333;
+        }
+
+        .left-content h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color:white;
+        }
+
+        .left-content p {
+            font-size: 18px;
+            line-height: 1.6;
+            color:white;
+        }
+
+        .login-container {
+            flex: 1;
+            max-width: 40%;
+           
+            padding: 30px;
+            border-radius: 12px;
+            color: #333;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #003366;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            font-weight: bold;
+            margin: 10px 0 5px;
+            color: #333;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px;
+            background-color: #007BFF;
+            border: none;
+            color: white;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s ease-in-out;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .flash {
+            color: red;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            .main-section {
+                flex-direction: column;
+                padding: 30px 20px;
+            }
+
+            .left-content,
+            .login-container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Primary Color Detection In An  Agriculture Image</h1>
+    <div class="nav-links">
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+    </div>
+</header>
+
+<!-- Separate Left and Right Sections -->
+<div class="main-section">
+    <div class="left-content">
+        <h2>Welcome Back!</h2>
+        <p>
+            This project focuses on analyzing agricultural plant images to detect dominant colors—such as green, yellow, brown, and red—and based on this, classify the plant’s health condition. It is particularly useful in agriculture for identifying crop stress, disease, pest infestation, or nutrient deficiencies, using just image color information.
+        </p>
+    </div>
+
+    <div class="login-container">
+    <h2>Login</h2>
+    <form method="POST">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Add this section for registration link -->
+    <p style="margin-top: 20px; text-align: center; color: #333;">
+        Don't have an account?
+        <a href="{{ url_for('register') }}" style="color:white; font-weight: bold; text-decoration: none;">Register here</a>
+    </p>
+</div>
+
+
+</body>
+</html>

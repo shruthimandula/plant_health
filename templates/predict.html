@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Customer Churn Model</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: url('{{ url_for("static", filename="images/download3.jpg") }}') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            background-color:black;
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin: 0;
+            font-weight: 700;
+            color:white;
+        }
+
+        .navbar {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .button-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            width: 220px;
+        }
+
+        .button {
+            width: 100%;
+            padding: 12px 18px;
+            background-color: #457b9d;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .button:hover {
+            background-color: #1d3557;
+            transform: translateY(-2px);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .message {
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #e63946;
+            background: #fff3f3;
+            border: 1px solid #f3c6c6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .button-container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Development of a Customer Churn Model for Banking Industry Based on Hard and Soft Data Fusion</h1>
+    </div>
+
+    
+<div class="prediction-container" style="margin-top: 50px; background:none; padding: 40px; border-radius: 12px; width: 100%; max-width: 500px; text-align: center;">
+    <h2 style="font-size: 24px; color: #333; margin-bottom: 30px;">Enter Customer Information</h2>
+    <form method="POST">
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label for="Credit_Score" style="font-size: 14px; font-weight: 600; text-align: left; margin-right: 10px;">Credit Score</label>
+            <input type="number" id="Credit_Score" name="Credit_Score" step="any" required style="width: 60%; padding: 12px 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; font-weight: 400; color: #333; background-color: #f8f8f8; box-sizing: border-box; transition: all 0.2s ease-in-out;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label for="Gender" style="font-size: 14px; font-weight: 600; text-align: left; margin-right: 10px;">Gender</label>
+            <select name="Gender" id="Gender" required style="width: 60%; padding: 12px 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; font-weight: 400; font-color:red; color: #333; background-color: #f8f8f8; box-sizing: border-box; transition: all 0.2s ease-in-out;">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label for="Age" style="font-size: 14px; font-weight: 600; text-align: left; margin-right: 10px;">Age</label>
+            <input type="number" id="Age" name="Age" step="any" required style="width: 60%; padding: 12px 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; font-weight: 400; color: #333; background-color: #f8f8f8; box-sizing: border-box; transition: all 0.2s ease-in-out;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label for="Tenure" style="font-size: 14px; font-weight: 600; text-align: left; margin-right: 10px;">Tenure</label>
+            <input type="number" id="Tenure" name="Tenure" step="any" required style="width: 60%; padding: 12px 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; font-weight: 400; color: #333; background-color: #f8f8f8; box-sizing: border-box; transition: all 0.2s ease-in-out;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label for="Balance" style="font-size: 14px; font-weight: 600; text-align: left; margin-right: 10px;">Balance</label>
+            <input type="number" id="Balance" name="Balance" step="any" required style="width: 60%; padding: 12px 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; font-weight: 400; color: #333; background-color: #f8f8f8; box-sizing: border-box; transition: all 0.2s ease-in-out;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label for="Products_Number" style="font-size: 14px; font-weight: 600; text-align: left; margin-right: 10px;">Products Number</label>
+            <input type="number" id="Products_Number" name="Products_Number" step="any" required style="width: 60%; padding: 12px 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; font-weight: 400; color: #333; background-color: #f8f8f8; box-sizing: border-box; transition: all 0.2s ease-in-out;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label for="Estimated_Salary" style="font-size: 14px; font-weight: 600; text-align: left; margin-right: 10px;">Estimated Salary</label>
+            <input type="number" id="Estimated_Salary" name="Estimated_Salary" step="any" required style="width: 60%; padding: 12px 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; font-weight: 400; color: #333; background-color: #f8f8f8; box-sizing: border-box; transition: all 0.2s ease-in-out;">
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label for="Credit_Card" style="font-size: 14px; font-weight: 600; text-align: left; margin-right: 10px;">Has Credit Card</label>
+            <select name="Credit_Card" id="Credit_Card" required style="width: 60%; padding: 12px 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; font-weight: 400; color: #333; background-color: #f8f8f8; box-sizing: border-box; transition: all 0.2s ease-in-out;">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <label for="Active_Member" style="font-size: 14px; font-weight: 600; text-align: left; margin-right: 10px;">Active Member</label>
+            <select name="Active_Member" id="Active_Member" required style="width: 60%; padding: 12px 18px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; font-weight: 400; color: #333; background-color: #f8f8f8; box-sizing: border-box; transition: all 0.2s ease-in-out;">
+                <option value="1">Yes</option>
+                <option value="0">No</option>
+            </select>
+        </div>
+
+        <button type="submit" class="button" style="width: 100%; padding: 15px 20px; background-color: #ff7f50; border: none; border-radius: 8px; font-size: 18px; font-weight: 600; color: white; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: all 0.3s ease;">Predict Churn</button>
+    </form>
+</div>
+
+
+            
+
+
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Customer Churn Model</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: url('{{ url_for("static", filename="images/download3.jpg") }}') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .header {
+            width: 100%;
+            background-color: #1d3557;
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .navbar {
+            margin-top: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .button-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            width: 220px;
+        }
+
+        .button {
+            width: 100%;
+            padding: 12px 18px;
+            background-color: #457b9d;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .button:hover {
+            background-color: #1d3557;
+            transform: translateY(-2px);
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .message {
+            margin-top: 30px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #e63946;
+            background: #fff3f3;
+            border: 1px solid #f3c6c6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .button-container {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Development of a Customer Churn Model for Banking Industry Based on Hard and Soft Data Fusion</h1>
+    </div>
+
+    <div class="navbar">
+        <!-- Upload Dataset Form -->
+        <div class="button-container">
+            <form id="upload-form" action="/upload" method="post" enctype="multipart/form-data">
+                <input type="file" id="file-upload" class="file-input" name="dataset" accept=".csv" required>
+                <button type="button" class="button" onclick="document.getElementById('file-upload').click();">Upload Dataset</button>
+                <input type="submit" id="upload-submit" style="display: none;">
+            </form>
+        </div>
+
+        <!-- Preprocess Data Button -->
+        <div class="button-container">
+            <form action="/preprocess" method="post">
+                <input type="submit" value="Preprocess Data" class="button">
+            </form>
+        </div>
+
+
+        <!-- Train SVM Button -->
+        <div class="button-container">
+            <form action="/train_svm" method="post">
+                <input type="submit" value="Train SVM" class="button">
+            </form>
+        </div>
+
+        <!-- Train Random Forest Button -->
+        <div class="button-container">
+            <form action="/train_rf" method="post">
+                <input type="submit" value="Train Random Forest" class="button">
+            </form>
+        </div>
+
+        <!-- Train Decision Tree Button -->
+        <div class="button-container">
+            <form action="/train_knn" method="post">
+                <input type="submit" value="Train KNN" class="button">
+            </form>
+        </div>
+       <!-- Predict Button -->
+<div class="button-container">
+    <form action="/predict" method="get">
+        <input type="submit" value="Prediction" class="button">
+    </form>
+</div>
+
+        <!-- Logout Button -->
+        <div class="button-container">
+            <form action="/logout" method="post">
+                <input type="submit" value="Logout" class="button">
+            </form>
+        </div>
+    </div>
+
+    <!-- Display Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="message">
+                {% for category, message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <script>
+        document.getElementById('file-upload').addEventListener('change', function () {
+            document.getElementById('upload-submit').click();
+        });
+    </script>
+</body>
+</html>
